@@ -1,15 +1,27 @@
-// Filters the feature list as you type. Runs only in your browser; nothing is sent anywhere.
+// Client-side search (with `/` shortcut & keyboard nav), copy-code buttons, anchor links, and Back-to-Top.
+// Runs only in your browser; nothing is sent anywhere.
 (function () {
   var input = document.getElementById("q");
   var list = document.getElementById("results");
-  if (!input || !list || !window.DOCMAP_FEATURES) return;
   var here = location.pathname.split("/").pop() || "index.html";
+  var activeIdx = -1;
 
   function words(s) { return s.toLowerCase().split(/\s+/).filter(Boolean); }
 
+  function updateActive(links) {
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle("r-active", i === activeIdx);
+    }
+    if (activeIdx >= 0 && links[activeIdx]) {
+      links[activeIdx].scrollIntoView({ block: "nearest" });
+    }
+  }
+
   function show() {
+    if (!input || !list || !window.DOCMAP_FEATURES) return;
     var q = words(input.value);
     list.textContent = "";
+    activeIdx = -1;
     if (!q.length) return;
     var hits = window.DOCMAP_FEATURES.map(function (f) {
       var title = f[0].toLowerCase(), all = (f[0] + " " + f[2] + " " + f[3]).toLowerCase();
@@ -24,7 +36,7 @@
     if (!hits.length) {
       var li = document.createElement("li");
       li.className = "none";
-      li.textContent = "Nothing found. Try another word, such as “compare”, “plan” or “agent”.";
+      li.textContent = "Nothing found. Try another word, such as “compare”, “plan”, “mcp” or “agent”.";
       list.appendChild(li);
       return;
     }
@@ -41,6 +53,104 @@
       li.appendChild(a); list.appendChild(li);
     });
   }
-  input.addEventListener("input", show);
-  show();
+
+  if (input && list && window.DOCMAP_FEATURES) {
+    input.addEventListener("input", show);
+    input.addEventListener("keydown", function (e) {
+      var links = list.querySelectorAll("a");
+      if (e.key === "Escape") {
+        input.value = "";
+        show();
+        input.blur();
+      } else if (e.key === "ArrowDown" && links.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % links.length;
+        updateActive(links);
+      } else if (e.key === "ArrowUp" && links.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + links.length) % links.length;
+        updateActive(links);
+      } else if (e.key === "Enter" && activeIdx >= 0 && links[activeIdx]) {
+        e.preventDefault();
+        links[activeIdx].click();
+      }
+    });
+
+    // Quick-search tag chips (e.g. MCP, Compare, Plans)
+    document.querySelectorAll(".search-tag").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        input.value = btn.getAttribute("data-q") || btn.textContent || "";
+        show();
+        input.focus();
+      });
+    });
+
+    // Press `/` from anywhere to jump to search
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+    show();
+  }
+
+  // Copy-to-clipboard button on every <pre> block
+  document.querySelectorAll("pre").forEach(function (pre) {
+    if (!pre.parentNode || pre.parentNode.classList.contains("pre-wrap")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "pre-wrap";
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy";
+    btn.setAttribute("aria-label", "Copy command to clipboard");
+    btn.addEventListener("click", function () {
+      var code = pre.querySelector("code");
+      var text = (code ? code.textContent : pre.textContent) || "";
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+      navigator.clipboard.writeText(text.trim()).then(function () {
+        btn.textContent = "Copied ✓";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+    wrap.appendChild(btn);
+  });
+
+  // Subtle `#` direct-link icon on feature cards with an id
+  document.querySelectorAll(".story > li[id]").forEach(function (li) {
+    var h = li.querySelector("h2.day");
+    if (!h || h.querySelector(".anchor-link")) return;
+    var a = document.createElement("a");
+    a.className = "anchor-link";
+    a.href = "#" + li.id;
+    a.textContent = "#";
+    a.title = "Link to this feature";
+    a.setAttribute("aria-label", "Link to " + (h.textContent || "this feature"));
+    h.insertAdjacentElement("afterend", a);
+  });
+
+  // Floating Back-to-Top button
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "back-top";
+  topBtn.textContent = "↑ Top";
+  topBtn.setAttribute("aria-label", "Back to top");
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.body.appendChild(topBtn);
+  function toggleTop() {
+    topBtn.classList.toggle("show", window.scrollY > 420);
+  }
+  window.addEventListener("scroll", toggleTop, { passive: true });
+  toggleTop();
 })();

@@ -133,9 +133,9 @@
     <li id="agent-tools">
       <div class="story-text">
         <h2 class="day">Tools for your AI agents (docmap-mcp)</h2>
-        <p class="pain">“My agent should check the plans, decisions and docs before it writes code — even outside VS Code.”</p>
-        <p class="fix">Give Claude Desktop, Claude Code, Cursor, Antigravity or Copilot <b>6 read-only local tools</b>: <code>docmap_plans</code>, <code>docmap_open_questions</code>, <code>docmap_decisions</code>, <code>docmap_search</code>, <code>docmap_outline</code>, and <code>docmap_check_doc</code>. Runs 100% locally with zero dependencies, zero network calls, and never reads <code>.env</code> secrets.</p>
-        <p class="where-line"><b>Standalone (no VS Code needed):</b> <code>npx -y docmap-mcp /path/to/your/project</code><br><b>In VS Code:</b> <b>What Can docmap Do?</b> → <b>Set Up docmap Tools for My Agent…</b></p>
+        <p class="pain">“My agent should check the plans, decisions and code-related docs before it writes code — even outside VS Code.”</p>
+        <p class="fix">Give Claude Desktop, Claude Code, Cursor, Codex, Antigravity or Copilot <b>10 read-only local tools</b>: <code>docmap_plans</code>, <code>docmap_open_questions</code>, <code>docmap_decisions</code>, <code>docmap_search</code>, <code>docmap_outline</code>, <code>docmap_section</code>, <code>docmap_check_doc</code>, <code>docmap_docs_for_code</code>, <code>docmap_conflicts</code>, and <code>docmap_reading_order</code>. Runs 100% locally with zero dependencies, bounded replies, zero network calls, and never reads <code>.env</code> secrets.</p>
+        <p class="where-line"><b>Standalone (no VS Code needed):</b> <code>npx -y docmap-mcp /path/to/your/project</code><br><b>In VS Code:</b> <b>docmap sidebar</b> → <b>Quick Launch</b> → <b>Set Up docmap Tools for My Agent (MCP)</b></p>
         <details><summary>Setup snippets (Claude Desktop, Claude Code, Cursor, Antigravity)</summary>
           <p><b>Claude Code CLI:</b></p>
           <pre><code>claude mcp add docmap -- npx -y docmap-mcp /absolute/path/to/your/project</code></pre>
@@ -150,15 +150,19 @@
 }</code></pre>
           <p>Use <code>"${workspaceFolder}"</code> in Cursor's <code>.cursor/mcp.json</code>, or <code>"."</code> in a project's <code>.mcp.json</code>. Run <code>npx -y docmap-mcp --help</code> to see all flags.</p>
         </details>
-        <details><summary>Sample prompts to try once connected (all 6 tools)</summary>
+        <details><summary>Sample prompts to try once connected (all 10 tools)</summary>
           <table>
             <tr><th>Tool</th><th>Prompt to paste into your AI agent</th></tr>
+            <tr><td><code>docmap_reading_order</code></td><td>“Use <code>docmap_reading_order</code> to show me which docs to read first in this repo.”</td></tr>
             <tr><td><code>docmap_plans</code></td><td>“Use <code>docmap_plans</code> to list our top plans and anything overdue or needing attention.”</td></tr>
             <tr><td><code>docmap_open_questions</code></td><td>“Use <code>docmap_open_questions</code> to find every unresolved question across our docs, with file and line numbers.”</td></tr>
             <tr><td><code>docmap_decisions</code></td><td>“Use <code>docmap_decisions</code> to summarize the key decisions we've already recorded so we don't contradict them.”</td></tr>
+            <tr><td><code>docmap_conflicts</code></td><td>“Use <code>docmap_conflicts</code> to check if any docs disagree on key facts or settings.”</td></tr>
             <tr><td><code>docmap_search</code></td><td>“Use <code>docmap_search</code> to find every mention of <i>auth</i> across our Markdown docs and show the heading trail.”</td></tr>
-            <tr><td><code>docmap_outline</code></td><td>“Use <code>docmap_outline</code> on <code>DESIGN.md</code> first, then read only the section about security.”</td></tr>
+            <tr><td><code>docmap_outline</code></td><td>“Use <code>docmap_outline</code> on <code>DESIGN.md</code> first so we see headings and word counts before reading.”</td></tr>
+            <tr><td><code>docmap_section</code></td><td>“Use <code>docmap_section</code> on <code>DESIGN.md</code> to read only the Security section.”</td></tr>
             <tr><td><code>docmap_check_doc</code></td><td>“Use <code>docmap_check_doc</code> on <code>README.md</code> to see if any code paths it mentions no longer exist.”</td></tr>
+            <tr><td><code>docmap_docs_for_code</code></td><td>“Use <code>docmap_docs_for_code</code> on <code>src/app.ts</code> before we edit it, so we see which design docs and specs mention it.”</td></tr>
           </table>
         </details>
       </div>
@@ -167,11 +171,11 @@
 
     <li id="agent-skill" class="noimg">
       <div class="story-text">
-        <h2 class="day">Install the Agent Skill (SKILL.md)</h2>
+        <h2 class="day">Agent Skill (SKILL.md)</h2>
         <p class="pain">“My agent has the docmap tools, but it still dumps whole 1,000-line docs into context.”</p>
-        <p class="fix">Install docmap's ready-to-use <code>SKILL.md</code> in one command. It teaches your agent to inspect outlines, search across docs, and check plans, decisions and open questions before reading long files.</p>
-        <pre><code>npx -y docmap-mcp --install-skill          # writes .claude/skills/docmap/SKILL.md
-npx -y docmap-mcp --install-skill agents   # writes .agents/skills/docmap/SKILL.md</code></pre>
+        <p class="fix">Save docmap's ready-to-use <code>SKILL.md</code> into your project. <code>docmap-mcp</code> is strictly read-only and never writes to disk — print it to stdout and redirect it where your agent loads skills:</p>
+        <pre><code>npx -y docmap-mcp --print-skill &gt; .claude/skills/docmap/SKILL.md
+npx -y docmap-mcp --print-skill &gt; .agents/skills/docmap/SKILL.md</code></pre>
         <p class="where-line"><b>Where:</b> run in your project folder (or run <code>npx -y docmap-mcp --print-skill</code> to inspect it first).</p>
       </div>
     </li>
@@ -180,8 +184,8 @@ npx -y docmap-mcp --install-skill agents   # writes .agents/skills/docmap/SKILL.
       <div class="story-text">
         <h2 class="day">Point Other AI Tools to AGENTS.md</h2>
         <p class="pain">“I use three AI tools, and keep copying the same rules into each.”</p>
-        <p class="fix">Keep your rules in one <code>AGENTS.md</code>. docmap adds one pointer line to <code>CLAUDE.md</code>, Copilot's and Gemini's files. Nothing is replaced.</p>
-        <p class="where-line"><b>Where:</b> <b>What Can docmap Do?</b> → <b>Point Other AI Tools to AGENTS.md…</b></p>
+        <p class="fix">Keep your rules in one <code>AGENTS.md</code>. docmap adds one pointer line to <code>CLAUDE.md</code>, Copilot, Gemini, Cursor, and Windsurf rule files. Nothing is replaced. Or run <b>Set Up Project for AI Agents…</b> to walk through all setup steps in one menu.</p>
+        <p class="where-line"><b>Where:</b> <b>docmap sidebar</b> → <b>Quick Launch</b> → <b>Set Up Project for AI Agents…</b>, or Command Palette → <b>Point Other AI Tools to AGENTS.md…</b></p>
       </div>
       <img src="img/rule-pointers.png" width="755" height="260" alt="A picker listing CLAUDE.md, Copilot instructions and GEMINI.md, each with the line it will add" loading="lazy">
     </li>
@@ -190,8 +194,8 @@ npx -y docmap-mcp --install-skill agents   # writes .agents/skills/docmap/SKILL.
       <div class="story-text">
         <h2 class="day">Write Doc Map for Agents</h2>
         <p class="pain">“My AI agent scatters new docs all over the project.”</p>
-        <p class="fix">Adds a table to <code>AGENTS.md</code> saying where each kind of doc lives and which shape to follow, and to read the design before building.</p>
-        <p class="where-line"><b>Where:</b> Command Palette → <b>Write Doc Map for Agents</b>.</p>
+        <p class="fix">Adds a compact Doc map table to <code>AGENTS.md</code> saying where each kind of doc lives, to read the design before building, and to log session progress. After you confirm, it also creates starter template files with section hints in <code>docs/templates/&lt;kind&gt;.md</code> — keeping <code>AGENTS.md</code> short and never overwriting your team's existing templates.</p>
+        <p class="where-line"><b>Where:</b> Command Palette → <b>Write Doc Map for Agents</b> (or <b>Set Up Project for AI Agents…</b>).</p>
       </div>
       <img src="img/doc-map.png" width="1010" height="560" alt="AGENTS.md with a Doc map table: kind of doc, where it lives, shape to follow" loading="lazy">
     </li>
@@ -202,7 +206,7 @@ npx -y docmap-mcp --install-skill agents   # writes .agents/skills/docmap/SKILL.
 
 <footer>
   <div class="wrap">
-    Updated November 2026 for docmap 3.3.2. Screenshots are from the real extensions in VS Code and Chrome. This site has no trackers and loads nothing from other websites. <a href="index.html">All features</a>
+    Updated December 2026 for docmap 3.4.3. Screenshots are from the real extensions in VS Code and Chrome. This site has no trackers and loads nothing from other websites. <a href="index.html">All features</a>
   </div>
 </footer>
 <script src="features.js"></script>
