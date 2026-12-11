@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features — docmap help</title>
+<meta name="description" content="Every docmap feature in one place: Reading, Trust markers, Finding & Plans Dashboard, and Writing.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">docmap</a>
+    <nav aria-label="Main">
+      <a href="index.html">Start</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="agents.html">AI &amp; MCP</a>
+      <a href="chrome.html">Chrome</a>
+    </nav>
+    <a class="nav-search" href="#search" title="Search features (/)">Search <kbd>/</kbd></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Features</h1>
+  <p class="intro">Filter by what you want to do, or press <kbd>/</kbd> to search any feature or command.</p>
+
+  <div class="search" id="search" role="search">
+    <div class="search-head">
+      <label for="q">Search every feature</label>
+      <span class="search-hint">Press <kbd>/</kbd> to search · <kbd>↑</kbd><kbd>↓</kbd> to navigate</span>
+    </div>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Type a word, e.g. compare, plans, inbox, mermaid, mcp, slides" autocomplete="off">
+    </div>
+    <ul id="results" aria-live="polite"></ul>
+  </div>
+
+  <div class="filter-bar" role="group" aria-label="Filter features">
+    <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-btn" data-cat="read" aria-pressed="false">Read</button>
+    <button type="button" class="filter-btn" data-cat="trust" aria-pressed="false">Trust</button>
+    <button type="button" class="filter-btn" data-cat="find" aria-pressed="false">Find &amp; Plans</button>
+    <button type="button" class="filter-btn" data-cat="write" aria-pressed="false">Write</button>
+  </div>
+
+  <div class="feat-grid">
+    <article class="feat-card" data-cat="read">
+      <div class="feat-meta"><span class="day">Read</span><a class="feat-more" href="reading.html#clean-view">Details →</a></div>
+      <h2>Clean view &amp; 8 themes</h2>
+      <p>Turns AI-written plans into readable pages with owner cards, status pills, progress bars, clickable outline, and 8 themes (VS Code, Paper, GitHub, Night, Focus…).</p>
+      <img src="img/clean-view.png" alt="Clean view of an AI-written plan" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="read">
+      <div class="feat-meta"><span class="day">Read</span><a class="feat-more" href="reading.html#show-preview">Details →</a></div>
+      <h2>Same-tab preview, Slides &amp; PDF</h2>
+      <p>Open any <code>.md</code> as a page by default (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> for raw source), play <code>---</code> sections as slides, view live in your browser, or export HTML/PDF.</p>
+      <img src="img/page-view.png" alt="Same-tab Markdown preview in VS Code" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="read">
+      <div class="feat-meta"><span class="day">Read</span><a class="feat-more" href="reading.html#diagrams">Details →</a></div>
+      <h2>Mermaid diagrams, code peek &amp; ▶ Terminal</h2>
+      <p>Renders <code>```mermaid</code> diagrams inline, previews code when you hover file or function names, and sends shell blocks straight to your terminal.</p>
+      <img src="img/diagram.png" alt="Mermaid diagram rendered inside a Markdown page" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="trust">
+      <div class="feat-meta"><span class="day">Trust</span><a class="feat-more" href="trust.html#trust-markers">Details →</a></div>
+      <h2>Trust markers &amp; 1-click path fixes</h2>
+      <p>Flags paragraphs that name missing code paths, conflict with another doc, or may be stale — and offers a 1-click fix when a file moved.</p>
+      <img src="img/trust-markers.png" alt="Trust marker flagging a missing file in the margin" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="trust">
+      <div class="feat-meta"><span class="day">Trust</span><a class="feat-more" href="trust.html#compare">Details →</a></div>
+      <h2>Compare versions on the page</h2>
+      <p>See what changed since the last commit, main branch, or last time you read it: new words underlined in green, removed words crossed out in red.</p>
+      <img src="img/compare-result.png" alt="Redline comparison of a Markdown document" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="trust">
+      <div class="feat-meta"><span class="day">Trust</span><a class="feat-more" href="trust.html#commit-hint">Details →</a></div>
+      <h2>Docs to update before you commit</h2>
+      <p>CodeLens shows “Mentioned in N docs” above code files, and the status bar reminds you which docs mention files you just edited.</p>
+      <img src="img/commit-hint-list.jpg" alt="List of docs that mention changed code files" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="find">
+      <div class="feat-meta"><span class="day">Find &amp; Plans</span><a class="feat-more" href="finding.html#plans-dashboard">Details →</a></div>
+      <h2>Interactive Plans Dashboard</h2>
+      <p>Every plan in your repo on one screen: progress bars, owners, due dates, a <b>Plans only</b> filter, and a <b>Needs attention</b> list for overdue or blocked work.</p>
+      <img src="img/plans-dashboard.png" alt="Interactive Plans Dashboard" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="find">
+      <div class="feat-meta"><span class="day">Find &amp; Plans</span><a class="feat-more" href="finding.html#doc-atlas">Details →</a></div>
+      <h2>Doc Atlas &amp; Docs Inbox</h2>
+      <p>Walk the visual graph of docs and code files beside your editor, and triage new, changed, duplicate, or stale docs in the Quick Launch &amp; Docs Inbox sidebar.</p>
+      <img src="img/doc-atlas-beside.png" alt="Doc Atlas showing linked docs and code" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="find">
+      <div class="feat-meta"><span class="day">Find &amp; Plans</span><a class="feat-more" href="finding.html#where-to-start">Details →</a></div>
+      <h2>Where Do I Start?, Search &amp; Open Questions</h2>
+      <p>Get a reading order for any unfamiliar repo, search across every doc with heading trails, or open one roll-up of every unresolved question and decision.</p>
+      <img src="img/where-to-start.jpg" alt="Where Do I Start reading order page" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="write">
+      <div class="feat-meta"><span class="day">Write</span><a class="feat-more" href="writing.html#new-doc">Details →</a></div>
+      <h2>New Doc from Template (your team's way)</h2>
+      <p>Create ADRs, design docs, specs, runbooks, and release notes in your team's folder, numbered like their neighbours, using your own template or built-in standards.</p>
+      <img src="img/new-doc-pick.png" alt="New Doc from Template picker" loading="lazy">
+    </article>
+
+    <article class="feat-card" data-cat="write">
+      <div class="feat-meta"><span class="day">Write</span><a class="feat-more" href="writing.html#format-table">Details →</a></div>
+      <h2>Writing keys, table formatter &amp; TOC</h2>
+      <p>Bold/italic/strikethrough shortcuts, smart list continuation on Enter, one-click table column alignment, and auto-updating tables of contents.</p>
+      <img src="img/format-table.png" alt="Aligned Markdown table" loading="lazy">
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Updated December 2026 for docmap 3.4.3. Free, offline, zero trackers.</div>
+    <div class="foot-links">
+      <a href="settings.html">Settings &amp; Privacy</a>
+      <a href="reading.html">Reading guide</a>
+      <a href="trust.html">Trust guide</a>
+      <a href="finding.html">Finding guide</a>
+      <a href="writing.html">Writing guide</a>
+      <a href="https://github.com/kish21/markdown-docmap">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="features.js"></script>
+<script src="search.js"></script>
+<script src="zoom.js"></script>
+</body>
+</html>

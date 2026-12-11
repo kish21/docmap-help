@@ -294,6 +294,110 @@ details th[colspan] { padding-top: 14px; color: var(--muted); text-transform: up
 .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .back-top:hover { border-color: var(--accent); color: var(--accent); }
 
+/* Clean 4-link nav search pill */
+.nav-search {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13.5px; font-weight: 500; text-decoration: none; color: var(--muted);
+  padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg);
+  transition: border-color .15s ease, color .15s ease;
+}
+.nav-search:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+/* Centered clean hero + video showcase */
+.hero-simple { text-align: center; max-width: 780px; margin: 36px auto 28px; }
+.eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
+  background: var(--accent-soft); padding: 4px 12px; border-radius: 99px; margin-bottom: 14px;
+}
+.hero-simple h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; }
+.hero-simple .intro { margin: 0 auto 22px; max-width: 54ch; font-size: 18px; }
+.hero-simple .cta { justify-content: center; margin-bottom: 0; }
+
+/* Intro video showcase */
+.video-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: 14px; margin: 0 auto 44px; max-width: 960px; box-shadow: var(--shadow-lg);
+}
+.video-card video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px;
+  background: #14161a; border: 1px solid var(--line);
+}
+.chapters {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px;
+}
+.chapter-btn {
+  text-align: left; cursor: pointer; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+  font: inherit; transition: border-color .15s ease, background .15s ease;
+}
+.chapter-btn:hover { border-color: var(--accent); }
+.chapter-btn.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.chapter-btn small { display: block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+.chapter-btn strong { display: block; font-size: 14px; line-height: 1.25; }
+
+/* Quick Start tabbed box */
+.qs-card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 22px 24px; margin: 0 auto 44px; max-width: 960px; box-shadow: var(--shadow);
+}
+.qs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.qs-head h2 { margin: 0; font-size: 22px; }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.tab-btn {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  font: 600 14px/1 system-ui, sans-serif; padding: 8px 14px; border-radius: 7px;
+  transition: background .15s ease, color .15s ease;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn[aria-selected="true"] { background: var(--panel); color: var(--accent); box-shadow: var(--shadow); }
+.tab-panel[hidden] { display: none; }
+.tab-panel ol { margin: 0; padding-left: 20px; max-width: 70ch; }
+.tab-panel ol li + li { margin-top: 8px; }
+
+/* 3 clean pillar cards */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 auto 44px; max-width: 960px; }
+.pillar {
+  display: flex; flex-direction: column; padding: 20px 22px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow);
+  text-decoration: none; color: var(--text); transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.pillar:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-lg); text-decoration: none; }
+.pillar .day { align-self: flex-start; margin-bottom: 10px; }
+.pillar h3 { margin: 0 0 6px; font-size: 19px; }
+.pillar p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; flex: 1; }
+.pillar .go { font-weight: 700; font-size: 14.5px; color: var(--accent); }
+
+/* Unified Features page filter & grid */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+.filter-btn {
+  cursor: pointer; padding: 7px 15px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  font: 600 14px/1 system-ui, sans-serif; transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--text); }
+.filter-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 0 0 36px; }
+.feat-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px; box-shadow: var(--shadow);
+}
+.feat-card[hidden] { display: none; }
+.feat-card h2 { margin: 0; font-size: 19px; }
+.feat-card p { margin: 0; color: var(--muted); font-size: 15px; }
+.feat-card img { width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 9px; border: 1px solid var(--line); cursor: zoom-in; }
+.feat-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.feat-more { font-size: 14px; font-weight: 600; text-decoration: none; }
+
+footer .foot-links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+footer .foot-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+footer .foot-links a:hover { color: var(--accent); text-decoration: underline; }
+
+@media (max-width: 780px) {
+  .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillars, .feat-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 780px) {
   .hero, .story > li, .story > li:nth-child(even) { grid-template-columns: 1fr; }
   .story > li:nth-child(even) .story-text { order: 0; }

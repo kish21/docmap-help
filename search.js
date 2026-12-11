@@ -153,4 +153,63 @@
   }
   window.addEventListener("scroll", toggleTop, { passive: true });
   toggleTop();
+
+  // Video chapter jump buttons (Start page intro video)
+  var video = document.getElementById("intro-video");
+  var chapterBtns = document.querySelectorAll(".chapter-btn[data-time]");
+  if (video && chapterBtns.length) {
+    chapterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = Number(btn.getAttribute("data-time") || 0);
+        video.currentTime = t;
+        video.play().catch(function () {});
+        chapterBtns.forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+      });
+    });
+    video.addEventListener("timeupdate", function () {
+      var cur = video.currentTime;
+      var active = chapterBtns[0];
+      chapterBtns.forEach(function (btn) {
+        if (cur >= Number(btn.getAttribute("data-time") || 0)) active = btn;
+      });
+      chapterBtns.forEach(function (b) { b.classList.toggle("is-active", b === active); });
+    });
+  }
+
+  // Quick Start tabs (VS Code / AI & MCP / Chrome)
+  var tabBtns = document.querySelectorAll(".tab-btn[data-tab]");
+  if (tabBtns.length) {
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-tab");
+        tabBtns.forEach(function (b) { b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+        document.querySelectorAll(".tab-panel[data-panel]").forEach(function (p) {
+          p.hidden = p.getAttribute("data-panel") !== id;
+        });
+      });
+    });
+  }
+
+  // Features page category filter (All / Read / Trust / Find / Write)
+  var filterBtns = document.querySelectorAll(".filter-btn[data-cat]");
+  var featCards = document.querySelectorAll(".feat-card[data-cat]");
+  if (filterBtns.length && featCards.length) {
+    function applyFilter(cat) {
+      filterBtns.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-cat") === cat ? "true" : "false");
+      });
+      featCards.forEach(function (c) {
+        c.hidden = cat !== "all" && c.getAttribute("data-cat") !== cat;
+      });
+    }
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFilter(btn.getAttribute("data-cat") || "all");
+      });
+    });
+    var hash = (location.hash || "").replace(/^#/, "");
+    if (hash === "read" || hash === "trust" || hash === "find" || hash === "write") {
+      applyFilter(hash);
+    }
+  }
 })();
