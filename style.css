@@ -323,7 +323,7 @@ details th[colspan] { padding-top: 14px; color: var(--muted); text-transform: up
   background: #14161a; border: 1px solid var(--line);
 }
 .chapters {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 12px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 12px;
 }
 .chapter-btn {
   text-align: left; cursor: pointer; padding: 10px 12px; border-radius: 10px;
